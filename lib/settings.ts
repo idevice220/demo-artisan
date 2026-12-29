@@ -21,14 +21,8 @@ export type Site = {
   whatsapp: string
   email: string
   address: string
-  rating: number
-  reviewsCount: number
-  ratingSplit: number[]
-  years: number
-  interventions: number
-  avgDelay: number
   urgentBar: { on: boolean; text: string; strong: string }
-  hero: { eyebrow: string; title: string; title2: string; accent: string; text: string; image: string; points: string[] }
+  hero: { title: string; accent: string; text: string; points: string[] }
   spotlight: { title: string; text: string; surface: string; days: string; budget: string; after: string; caption: string; place: string }
   tarifs: { title: string; points: string[] }
   footerText: string
@@ -53,14 +47,8 @@ export function toSite(s: SettingsMap): Site {
     whatsapp: waHref(s.whatsapp || s.phone),
     email: s.email,
     address: s.address,
-    rating: Number(s.rating.replace(',', '.')) || 5,
-    reviewsCount: Number(s.reviews_count) || 0,
-    ratingSplit: s.rating_split.split(',').map((n) => Number(n.trim()) || 0),
-    years: Number(s.years) || 0,
-    interventions: Number(s.interventions) || 0,
-    avgDelay: Number(s.avg_delay) || 0,
     urgentBar: { on: s.urgent_bar_on !== 'false', text: s.urgent_bar, strong: s.urgent_bar_strong },
-    hero: { eyebrow: s.hero_eyebrow, title: s.hero_title, title2: s.hero_title_2, accent: s.hero_accent, text: s.hero_text, image: s.hero_image || '/images/hero.jpg', points: lines(s.hero_points) },
+    hero: { title: s.hero_title, accent: s.hero_accent, text: s.hero_text, points: lines(s.hero_points) },
     spotlight: { title: s.spotlight_title, text: s.spotlight_text, surface: s.spotlight_surface, days: s.spotlight_days, budget: s.spotlight_budget, after: s.spotlight_after || '/images/sdb-apres.jpg', caption: s.spotlight_caption, place: s.spotlight_place },
     tarifs: { title: s.tarifs_title, points: lines(s.tarifs_points) },
     footerText: s.footer_text,

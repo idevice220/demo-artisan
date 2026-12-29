@@ -5,10 +5,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-/** Couleurs de l'espace propriétaire : accent ambre sur fond bleu nuit (charte du site). */
+/** Couleurs de l'espace propriétaire : rouge de la vanne sur bleu encre (charte du site). */
 export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="admin min-h-screen" style={{ ['--a' as string]: '#FFB020', ['--a-hover' as string]: '#F0A000', ['--a-ink' as string]: '#0B1220', ['--a-deep' as string]: '#A66400', ['--dark' as string]: '#10284A' }}>
+    <div className="admin min-h-screen" style={{ ['--a' as string]: '#D5321E', ['--a-hover' as string]: '#B42716', ['--a-ink' as string]: '#FFFFFF', ['--a-deep' as string]: '#B42716', ['--dark' as string]: '#12303B' }}>
       {children}
     </div>
   )

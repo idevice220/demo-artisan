@@ -1,6 +1,6 @@
 /** Photos livrées avec le site, proposées dans la photothèque. */
 export const BUNDLED_IMAGES: { url: string; name: string }[] = [
-  { url: '/images/hero.jpg', name: 'Plombier au travail (accueil)' },
+  { url: '/images/hero.jpg', name: 'Plombier au travail' },
   { url: '/images/sdb-apres.jpg', name: 'Salle de bain rénovée' },
   { url: '/images/sdb-avant.jpg', name: 'Salle de bain avant travaux' },
   { url: '/images/chauffage.jpg', name: 'Chaudière' },

@@ -28,7 +28,7 @@ export default async function DashboardPage() {
   const kpis = [
     { label: 'Demandes à traiter', value: newLeads, sub: 'rappels et estimations', icon: Inbox, href: '/admin/demandes', hot: newLeads > 0 },
     { label: 'Estimations reçues', value: weekEstimates, sub: 'ces 7 derniers jours', icon: Calculator, href: '/admin/demandes' },
-    { label: 'Note affichée', value: site.rating.toLocaleString('fr-FR'), sub: `${site.reviewsCount} avis · ${reviews} témoignages en ligne`, icon: Star, href: '/admin/avis' },
+    { label: 'Avis en ligne', value: reviews, sub: 'témoignages affichés sur le site', icon: Star, href: '/admin/avis' },
     { label: 'En ce moment', value: status.open ? 'Ouvert' : 'Fermé', sub: status.label, icon: Clock, href: '/admin/horaires' },
   ]
   const quick = [
@@ -62,7 +62,7 @@ export default async function DashboardPage() {
         })}
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+      <div className="mt-6 grid gap-6 [&>*]:min-w-0 lg:grid-cols-[1.2fr_0.8fr]">
         <Card className="p-5">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-xl font-bold uppercase tracking-wide text-slate-900">Dernières demandes</h2>

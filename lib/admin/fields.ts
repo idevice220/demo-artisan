@@ -64,11 +64,11 @@ export const COLLECTIONS: Record<string, CollectionUI> = {
     ],
   },
   'estimate-types': {
-    title: 'Types de problème', singular: 'un type de problème', description: 'Les grandes familles proposées à l’étape 1 de l’estimateur, avec leur fourchette de base.',
+    title: 'Types de problème', singular: 'un type de problème', description: 'Les pannes à toucher dans l’immeuble de la page d’accueil, avec leur fourchette de base.',
     titleKey: 'label', subtitleKeys: ['delay'], badgeKey: 'baseRange', toggleKey: 'visible',
     fields: [
       { key: 'label', label: 'Intitulé', type: 'text', required: true },
-      { key: 'icon', label: 'Icône', type: 'select', options: ICONS },
+      { key: 'icon', label: 'Icône', type: 'select', options: ICONS, help: 'Elle place la panne dans l’immeuble : goutte = cuisine, vagues = égout, thermomètre = ballon à la cave, flamme = radiateur, clé = WC et lavabo, baignoire = salle de bain.' },
       { key: 'baseMin', label: 'Prix de base minimum (€)', type: 'number', half: true, step: 5 },
       { key: 'baseMax', label: 'Prix de base maximum (€)', type: 'number', half: true, step: 5 },
       { key: 'delay', label: 'Délai annoncé', type: 'text', required: true, placeholder: 'Intervention sous 2 h' },
@@ -88,7 +88,7 @@ export const COLLECTIONS: Record<string, CollectionUI> = {
     ],
   },
   realisations: {
-    title: 'Réalisations', singular: 'une réalisation', description: 'Vos chantiers en photo. Ils apparaissent dans la galerie filtrable.',
+    title: 'Réalisations', singular: 'une réalisation', description: 'Vos chantiers en photo. Ils défilent sous le chantier du mois.',
     titleKey: 'title', subtitleKeys: ['place', 'duration'], imageKey: 'image', badgeKey: 'cat', toggleKey: 'visible',
     fields: [
       { key: 'title', label: 'Titre', type: 'text', required: true },
@@ -105,7 +105,7 @@ export const COLLECTIONS: Record<string, CollectionUI> = {
       { key: 'name', label: 'Commune', type: 'text', required: true },
       { key: 'min', label: 'Délai moyen (min)', type: 'number', required: true, min: 5, step: 5 },
       { key: 'x', label: 'Position est-ouest (km)', type: 'number', half: true, step: 0.5, help: 'Négatif = à l’ouest de Lyon.' },
-      { key: 'y', label: 'Position nord-sud (km)', type: 'number', half: true, step: 0.5, help: 'Négatif = au nord.' },
+      { key: 'y', label: 'Position nord-sud (km)', type: 'number', half: true, step: 0.5, help: 'Négatif = au sud de Lyon.' },
     ],
   },
   reviews: {
@@ -121,7 +121,7 @@ export const COLLECTIONS: Record<string, CollectionUI> = {
     ],
   },
   'process-steps': {
-    title: 'Comment ça se passe', singular: 'une étape', description: 'Les quatre étapes affichées dans la section « Comment ça se passe ».',
+    title: 'Comment ça se passe', singular: 'une étape', description: 'Les quatre étapes affichées le long du tuyau, « De votre appel au dernier coup de clé ».',
     titleKey: 'title', subtitleKeys: ['time'], badgeKey: 'n',
     fields: [
       { key: 'n', label: 'Numéro', type: 'text', required: true, half: true, placeholder: '01' },

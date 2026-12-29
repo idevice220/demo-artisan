@@ -1,20 +1,11 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { getSiteData } from '@/lib/content'
-import { Header } from '@/components/Header'
-import { Hero } from '@/components/Hero'
-import { Services } from '@/components/Services'
-import { Estimateur } from '@/components/Estimateur'
-import { Realisations } from '@/components/Realisations'
-import { Zone } from '@/components/Zone'
-import { Process } from '@/components/Process'
-import { Tarifs } from '@/components/Tarifs'
-import { Avis } from '@/components/Avis'
-import { Faq } from '@/components/Faq'
-import { Contact } from '@/components/Contact'
-import { Footer } from '@/components/Footer'
-import { MobileBar } from '@/components/MobileBar'
-import { DemoBadge } from '@/components/DemoBadge'
+import { Entete } from '@/components/site/Entete'
+import { Accueil } from '@/components/site/Accueil'
+import { Carte } from '@/components/site/Carte'
+import { Contact } from '@/components/site/Contact'
+import { Bandeau, Etapes, Paroles, Pied, Prix, Travaux } from '@/components/site/Sections'
 import { TenantBar } from '@/components/TenantBar'
 
 // Tout le contenu vient de la base (espace propriétaire) : rendu à chaque requête.
@@ -22,26 +13,21 @@ export const dynamic = 'force-dynamic'
 
 export default async function Home() {
   const d = await getSiteData()
-  const hasBefore = existsSync(join(process.cwd(), 'public', 'images', 'sdb-avant.jpg'))
+  const avant = existsSync(join(process.cwd(), 'public', 'images', 'sdb-avant.jpg')) ? '/images/sdb-avant.jpg' : null
   return (
-    <>
-      {d.personal && <TenantBar />}
-      <Header site={d.site} />
+    <div className="artisan">
+      {d.personal ? <TenantBar /> : <Bandeau site={d.site} />}
+      <Entete site={d.site} />
       <main>
-        <Hero site={d.site} communes={d.zones.map((z) => z.name)} />
-        <Services services={d.services} />
-        <Estimateur types={d.types} />
-        <Realisations items={d.realisations} hasBefore={hasBefore} spotlight={d.site.spotlight} />
-        <Zone zones={d.zones} site={d.site} />
-        <Process steps={d.steps} />
-        <Tarifs tarifs={d.tarifs} site={d.site} />
-        <Avis reviews={d.reviews} site={d.site} />
-        <Faq items={d.faq} />
+        <Accueil site={d.site} types={d.types} />
+        <Prix tarifs={d.tarifs} site={d.site} />
+        <Etapes steps={d.steps} />
+        <Travaux services={d.services} items={d.realisations} site={d.site} avant={avant} />
+        <Carte zones={d.zones} adresse={d.site.address} />
+        <Paroles reviews={d.reviews} faq={d.faq} />
         <Contact site={d.site} types={d.types} />
       </main>
-      <Footer site={d.site} />
-      <MobileBar site={d.site} />
-      <DemoBadge />
-    </>
+      <Pied site={d.site} />
+    </div>
   )
 }
