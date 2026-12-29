@@ -7,6 +7,8 @@ import { z } from 'zod'
 const bool = z.boolean().optional()
 const int = z.coerce.number().int()
 const str = z.string().trim()
+// La taille est vérifiée avant le contenu : zod 3 crée une erreur par élément refusé, même au-delà de .max() (GHSA-mrhx-c7xc-m3w5).
+const lignes = z.array(z.unknown()).max(100).pipe(z.array(str))
 const opt = z.string().trim().optional().nullable().transform((v) => (v ? v : null))
 
 export const RESOURCES = {
@@ -16,7 +18,7 @@ export const RESOURCES = {
   },
   'estimate-types': {
     model: 'estimateType', orderable: true,
-    schema: z.object({ label: str.min(1), icon: str.min(1), baseMin: int, baseMax: int, delay: str.min(1), includes: z.array(str).optional(), surface: bool, visible: bool }),
+    schema: z.object({ label: str.min(1), icon: str.min(1), baseMin: int, baseMax: int, delay: str.min(1), includes: lignes.optional(), surface: bool, visible: bool }),
   },
   'estimate-options': {
     model: 'estimateOption', orderable: true,
