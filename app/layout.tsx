@@ -1,19 +1,19 @@
 import type { Metadata, Viewport } from 'next'
-import { Barlow_Condensed, Barlow } from 'next/font/google'
+import localFont from 'next/font/local'
 import { Toaster } from 'react-hot-toast'
 import './globals.css'
 
-const display = Barlow_Condensed({ weight: ['600', '700', '800'], subsets: ['latin'], variable: '--font-display', display: 'swap' })
-const sans = Barlow({ weight: ['400', '500', '600', '700'], subsets: ['latin'], variable: '--font-sans', display: 'swap' })
+// police dans le dépôt : la compilation ne dépend pas de Google Fonts
+const archivo = localFont({ src: './fonts/archivo.woff2', weight: '100 900', declarations: [{ prop: 'font-stretch', value: '62% 125%' }], variable: '--font-sans', display: 'swap' })
 
 export const metadata: Metadata = {
-  title: 'Plomberie Martin — Plombier chauffagiste à Lyon · Dépannage en 45 min',
+  title: 'Plomberie Martin — Plombier chauffagiste à Lyon · Où est-ce que ça fuit ?',
   description:
-    'Fuite, débouchage, chauffe-eau, chaudière, salle de bain clé en main. Devis ferme avant intervention, prix affichés, intervention rapide dans toute la métropole de Lyon. Site de démonstration NEX-WEB.',
+    'Touchez la panne sur l’immeuble en coupe, le prix s’affiche. Fuite, débouchage, chauffe-eau, chauffage, salle de bain à Lyon et alentour. Site de démonstration NEX-WEB.',
   metadataBase: new URL('https://demo-artisan.nex-web.fr'),
   openGraph: {
     title: 'Plomberie Martin — Plombier chauffagiste à Lyon',
-    description: 'Dépannage en 45 min, devis ferme, prix affichés. Fuite, chauffage, salle de bain. Site de démonstration NEX-WEB.',
+    description: 'Touchez la panne sur l’immeuble en coupe, le prix s’affiche. Site de démonstration NEX-WEB.',
     type: 'website',
     locale: 'fr_FR',
     url: 'https://demo-artisan.nex-web.fr',
@@ -22,18 +22,18 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false }, // démo : pas d'indexation
 }
 
-export const viewport: Viewport = { themeColor: '#10284A' }
+export const viewport: Viewport = { themeColor: '#cfe8ee' }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={`${display.variable} ${sans.variable}`}>
+    <html lang="fr" className={archivo.variable}>
       <body className="font-sans antialiased">
         {children}
         <Toaster
           position="bottom-center"
           toastOptions={{
-            style: { background: '#0B1220', color: '#fff', border: '1px solid #1B3A66', borderRadius: 12, fontSize: 14, maxWidth: 420 },
-            success: { iconTheme: { primary: '#FFB020', secondary: '#0B1220' } },
+            style: { background: '#12303b', color: '#fff', borderRadius: 6, fontSize: 16, maxWidth: 440 },
+            success: { iconTheme: { primary: '#6cc48a', secondary: '#12303b' } },
           }}
         />
       </body>

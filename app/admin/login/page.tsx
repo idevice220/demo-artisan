@@ -9,13 +9,13 @@ export const dynamic = 'force-dynamic'
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ expired?: string }> }) {
   const { expired } = await searchParams
   return (
-    <div className="blueprint relative min-h-screen bg-navy px-4 py-10 text-white">
+    <div className="relative min-h-screen bg-navy px-4 py-10 text-white">
       <div className="absolute inset-0 bg-gradient-to-b from-ink/40 to-navy" aria-hidden />
       <div className="relative mx-auto grid max-w-5xl gap-10 lg:grid-cols-[1fr_440px] lg:items-center lg:py-16">
         <div>
           <Link href="/" className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white"><ArrowLeft size={16} /> Retour au site</Link>
-          <p className="mt-8 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-amber"><span className="h-1.5 w-1.5 rounded-full bg-amber" /> Démonstration NEX-WEB</p>
-          <h1 className="mt-5 font-display text-5xl font-extrabold uppercase leading-[0.95] sm:text-6xl">
+          <p className="mt-8 font-semibold text-amber">Démonstration NEX-WEB</p>
+          <h1 className="mt-5 font-display text-4xl font-extrabold leading-none tracking-tight sm:text-5xl">
             L’espace <span className="text-amber">propriétaire</span> de Plomberie Martin.
           </h1>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/80">C’est l’envers du site : le plombier y change ses tarifs, ses horaires, ses photos et lit les demandes de ses clients, depuis son téléphone. Entrez, touchez à tout.</p>
@@ -26,8 +26,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           </ul>
         </div>
 
-        <div className="rounded-3xl bg-white p-7 text-ink shadow-lift sm:p-8" style={{ ['--a' as string]: '#FFB020', ['--a-hover' as string]: '#F0A000', ['--a-ink' as string]: '#0B1220' }}>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-steel">Connexion</p>
+        <div className="rounded-3xl bg-white p-7 text-ink shadow-lift sm:p-8" style={{ ['--a' as string]: '#D5321E', ['--a-hover' as string]: '#B42716', ['--a-ink' as string]: '#FFFFFF' }}>
+          <p className="font-semibold text-ink/70">Connexion</p>
           <h2 className="mt-1 font-display text-3xl font-extrabold uppercase text-navy">Plomberie Martin</h2>
           {expired && <p className="mt-4 rounded-xl bg-amber-tint px-4 py-3 text-sm text-ink">Votre copie de démonstration a expiré. Entrez de nouveau : une copie neuve sera créée.</p>}
           <div className="mt-5">
