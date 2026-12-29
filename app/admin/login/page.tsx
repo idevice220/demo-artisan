@@ -27,7 +27,7 @@ export default function LoginPage({ searchParams }: { searchParams: { expired?: 
 
         <div className="rounded-3xl bg-white p-7 text-ink shadow-lift sm:p-8" style={{ ['--a' as string]: '#D5321E', ['--a-hover' as string]: '#B42716', ['--a-ink' as string]: '#FFFFFF' }}>
           <p className="font-semibold text-ink/70">Connexion</p>
-          <h2 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-navy">Plomberie Martin</h2>
+          <h2 className="mt-1 font-display text-3xl font-extrabold uppercase text-navy">Plomberie Martin</h2>
           {searchParams?.expired && <p className="mt-4 rounded-xl bg-amber-tint px-4 py-3 text-sm text-ink">Votre copie de démonstration a expiré. Entrez de nouveau : une copie neuve sera créée.</p>}
           <div className="mt-5">
             <Suspense>

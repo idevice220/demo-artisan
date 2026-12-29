@@ -40,7 +40,7 @@ export function LoginForm({ demoEmail, demoPassword }: { demoEmail: string; demo
         <span className="mb-1.5 block text-sm font-semibold text-slate-700">Mot de passe</span>
         <span className="relative block"><Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" /><input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className={field} autoComplete="current-password" /></span>
       </label>
-      <button disabled={loading} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--a)] px-5 py-3.5 font-display text-xl font-bold uppercase tracking-wide text-[var(--a-ink)] transition-colors hover:bg-[var(--a-hover)] disabled:opacity-60">
+      <button disabled={loading} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--a)] px-5 py-3.5 font-display text-lg font-bold text-[var(--a-ink)] transition-colors hover:bg-[var(--a-hover)] disabled:opacity-60">
         {loading ? <Loader2 size={18} className="animate-spin" /> : <ArrowRight size={18} />} Entrer dans l’espace propriétaire
       </button>
     </form>
