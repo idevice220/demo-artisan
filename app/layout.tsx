@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from 'next'
-import { Archivo } from 'next/font/google'
+import localFont from 'next/font/local'
 import { Toaster } from 'react-hot-toast'
 import './globals.css'
 
-const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-sans', display: 'swap' })
+// police dans le dépôt : la compilation ne dépend pas de Google Fonts
+const archivo = localFont({ src: './fonts/archivo.woff2', weight: '100 900', declarations: [{ prop: 'font-stretch', value: '62% 125%' }], variable: '--font-sans', display: 'swap' })
 
 export const metadata: Metadata = {
   title: 'Plomberie Martin — Plombier chauffagiste à Lyon · Où est-ce que ça fuit ?',
